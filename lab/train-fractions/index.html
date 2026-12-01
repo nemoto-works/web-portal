@@ -23,7 +23,15 @@ header { background: var(--paper); border-bottom: 1px solid var(--line); }
 .wrap { width: min(100% - 2rem, 52rem); margin-inline: auto; }
 header .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
 header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-nav ul { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
+.next-step { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.lesson-step { scroll-margin-top: .75rem; }
+.lesson-step > h2 { display: flex; align-items: baseline; gap: .55rem; }
+.step-number { flex: none; min-width: 1.75em; padding: .14em; border-radius: .45rem; background: var(--mint); text-align: center; }
+.takeaway { padding: .55rem .7rem; border-inline-start: .25rem solid var(--green); background: var(--mint); font-weight: 700; }
+.count-answer summary { min-height: 44px; padding-block: .5rem; color: var(--green); font-weight: 700; cursor: pointer; }
+.try-more { margin-bottom: 0; }
+#progress { color: var(--muted); margin-top: 1rem; }
+#question { font-size: 1.1rem; font-weight: 700; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(1.8rem, 5.6vw, 3.3rem); line-height: 1.2; }
 h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.3; }
@@ -43,6 +51,7 @@ button.primary:disabled { color: #526966; background: #ebefec; border-color: #9a
 .track.loose { background: #f9ecd5; }
 .track h3 { font-size: .9rem; }
 .cars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; max-width: 35rem; }
+.count-diagram .cars { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .slot { min-width: 0; text-align: center; }
 .slot svg { display: block; width: 100%; }
 .slot span { display: block; line-height: 1.2; font-size: .72rem; font-variant-numeric: tabular-nums; }
@@ -74,35 +83,48 @@ footer { color: var(--muted); padding-bottom: 1rem; }
 <main class="wrap">
   <div class="hero">
     <h1>電車で <ruby>帯分数<rt>たいぶんすう</rt></ruby>をまなぼう</h1>
-    <p>このページでは、電車を8<ruby>両<rt>りょう</rt></ruby>つなぐと、1つのまとまりになるよ。このまとまりを1<ruby>編成<rt>へんせい</rt></ruby>とよぶよ。</p>
-    <nav aria-label="教材の目次"><ul>
-      <li><a href="#yard">つなぐ・はなす</a></li><li><a href="#half">4両は半分</a></li><li><a href="#quiz">電車クイズ</a></li>
-    </ul></nav>
+    <p>電車の絵を数えて、8両のまとまりと、あまりを分数で書けるようになろう。</p>
+    <a class="next-step" href="#count">電車を数える ↓</a>
   </div>
   <noscript><p>車両の操作とクイズには JavaScript を有効にしてください。</p></noscript>
-  <section id="yard" aria-labelledby="yard-title">
-    <h2 id="yard-title">つなぐ・はなす</h2>
+  <section id="count" class="lesson-step" aria-labelledby="count-title">
+    <h2 id="count-title"><span class="step-number">1</span> 電車を数える</h2>
+    <p>左から順に、電車を1<ruby>両<rt>りょう</rt></ruby>ずつ数えよう。ぜんぶで何両かな？</p>
+    <div id="count-diagram" class="yard count-diagram"></div>
+    <details class="count-answer"><summary>数えたら、こたえを見る</summary><p>ぜんぶで13両。つぎは8両ずつつないでみよう。</p></details>
+  </section>
+  <section id="yard" class="lesson-step" aria-labelledby="yard-title">
+    <h2 id="yard-title"><span class="step-number">2</span> 8両ずつつなぐ</h2>
+    <p>「8両をつなぐ」をおして、8両のまとまりを作ろう。これを1<ruby>編成<rt>へんせい</rt></ruby>とよぶよ。</p>
     <div class="controls">
-      <label for="car-count">ぜんぶで</label>
-      <select id="car-count"><option value="4">4両</option><option value="7">7両</option><option value="8">8両</option><option value="9">9両</option><option value="13" selected>13両</option><option value="15">15両</option><option value="16">16両</option><option value="17">17両</option><option value="24">24両</option></select>
       <button type="button" id="couple" class="primary">8両をつなぐ</button>
       <button type="button" id="uncouple">つないだ8両をはなす</button>
     </div>
-    <p id="yard-status" role="status"></p>
     <div id="yard-diagram" class="yard"></div>
-    <p id="yard-division"></p>
-    <p>8両のまとまりを「1」として、分数で書こう。</p>
+    <p id="yard-status" class="takeaway" role="status"></p>
+    <div class="controls try-more">
+      <label for="car-count">ほかの両数でもためす</label>
+      <select id="car-count"><option value="4">4両</option><option value="7">7両</option><option value="8">8両</option><option value="9">9両</option><option value="13" selected>13両</option><option value="15">15両</option><option value="16">16両</option><option value="17">17両</option><option value="24">24両</option></select>
+    </div>
+  </section>
+  <section id="write" class="lesson-step" aria-labelledby="write-title">
+    <h2 id="write-title"><span class="step-number">3</span> 分数で書く</h2>
+    <p>8両のまとまりを「1」として書こう。同じ両数を、2つの書き方で見てみよう。</p>
+    <p id="yard-division" class="takeaway"></p>
     <div id="yard-notation" class="formula"></div>
-    <p>下の数は、1つのまとまりの8両。左はぜんぶの電車を数えた書き方だよ。右に分数があるときは、まとまりの数と、あまった電車の数を分けて書いているよ。</p>
+    <p>分数の下の「8」は、1つのまとまりの両数だよ。</p>
   </section>
-  <section id="half" aria-labelledby="half-title">
-    <h2 id="half-title">4両は半分</h2>
+  <section id="half" class="lesson-step" aria-labelledby="half-title">
+    <h2 id="half-title"><span class="step-number">4</span> 半分を見つける</h2>
+    <p>8両分の場所を、4両ずつに分けたよ。色のついた電車は、どれだけ場所を使っているかな？</p>
     <div id="half-diagram" class="halves"></div>
+    <p class="takeaway">4両は、8両の半分だね。</p>
     <div id="half-notation" class="formula"></div>
-    <p>8両を4両ずつに分けると、2つに分かれるね。4両はそのうちの1つだから、半分だよ。分数の上と下を同じ4でわると、同じ大きさのまま、数を小さくできるよ。これを<ruby>約分<rt>やくぶん</rt></ruby>というよ。</p>
+    <p>分数の上と下をどちらも4でわると、同じ大きさを小さい数で書けるよ。これを<ruby>約分<rt>やくぶん</rt></ruby>というよ。</p>
   </section>
-  <section id="quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">電車クイズ</h2>
+  <section id="quiz" class="lesson-step" aria-labelledby="quiz-title">
+    <h2 id="quiz-title"><span class="step-number">5</span> 電車クイズでためす</h2>
+    <p>こたえと「どうしてそう思ったか」をえらぼう。こたえあわせで、電車の絵を見ながらたしかめられるよ。</p>
     <p id="progress"></p>
     <form id="quiz-form">
       <p id="question" tabindex="-1"></p>
@@ -163,12 +185,13 @@ function car(paint, end) {
     '<path d="M0 31H44" stroke="#758981" stroke-width="1.4"/></svg>';
 }
 
-function track(label, count, { loose = false, slots = groupSize, offset = 0 } = {}) {
+function track(label, count, { loose = false, slots = groupSize, offset = 0, numbered = true } = {}) {
   const paint = loose ? '#f6bd61' : '#53ad8d';
   const cars = Array.from({ length: slots }, (_, index) => {
     if (index >= count) return '<div class="empty"></div>';
     const end = index === 0 ? 'front' : index === count - 1 ? 'rear' : '';
-    return '<div class="slot">' + car(paint, end) + '<span>' + (offset + index + 1) + '</span></div>';
+    return '<div class="slot">' + car(paint, end) +
+      (numbered ? '<span>' + (offset + index + 1) + '</span>' : '') + '</div>';
   }).join('');
   return '<div class="track' + (loose ? ' loose' : '') + '"><h3>' + label +
     '</h3><div class="cars" aria-hidden="true">' + cars + '</div></div>';
@@ -178,7 +201,7 @@ function diagram(count, whole = splitCars(count).whole) {
   const loose = count - whole * groupSize;
   let rows = '';
   for (let index = 0; index < whole; index++) {
-    rows += track((index + 1) + '編成目（8両）', groupSize, { offset: index * groupSize });
+    rows += track((index + 1) + 'つ目のまとまり（8両）', groupSize, { offset: index * groupSize });
   }
   for (let index = 0; index < loose; index += groupSize) {
     const rowCount = Math.min(loose - index, groupSize);
@@ -189,15 +212,17 @@ function diagram(count, whole = splitCars(count).whole) {
   return rows;
 }
 
-function equivalent(label, value) {
-  return '<div class="equivalent"><small>' + label + '</small>' + value + '</div>';
+function equivalent(label, value, note = '') {
+  return '<div class="equivalent"><small>' + label + '</small>' + value +
+    (note ? '<small>' + note + '</small>' : '') + '</div>';
 }
 
 const equals = '<span class="equals">＝</span>';
 const countSelect = byId('car-count');
 const couple = byId('couple');
 const uncouple = byId('uncouple');
-let joined = splitCars(Number(countSelect.value)).whole;
+let joined = 0;
+byId('count-diagram').innerHTML = track('数えてみよう', 13, { slots: 13, loose: true, numbered: false });
 
 function drawYard() {
   const count = Number(countSelect.value);
@@ -206,11 +231,13 @@ function drawYard() {
   const focused = document.activeElement;
   byId('yard-status').textContent = 'ぜんぶで' + count + '両。つないだまとまりが' + joined + 'つ。つないでいない電車は' + loose + '両。';
   byId('yard-diagram').innerHTML = diagram(count, joined);
-  byId('yard-division').textContent = count + '両 ＝ ' + whole + '編成と' + remainder + '両';
+  byId('yard-division').textContent =
+    '8両ずつつなぐと、' + count + '両は、まとまりが' + whole + 'つ、あまりが' + remainder + '両。';
   const wholeLabel = remainder === 0 ? 'まとまりだけ' : whole === 0 ? '<ruby>真分数<rt>しんぶんすう</rt></ruby>' : '<ruby>帯分数<rt>たいぶんすう</rt></ruby>';
   byId('yard-notation').innerHTML =
-    equivalent(count < groupSize ? '<ruby>真分数<rt>しんぶんすう</rt></ruby>' : '<ruby>仮分数<rt>かぶんすう</rt></ruby>', fraction(count, groupSize)) +
-    (count >= groupSize ? equals + equivalent(wholeLabel, mixed(count)) : '');
+    equivalent(count < groupSize ? '<ruby>真分数<rt>しんぶんすう</rt></ruby>' : '<ruby>仮分数<rt>かぶんすう</rt></ruby>', fraction(count, groupSize), 'ぜんぶで' + count + '両') +
+    (count >= groupSize ? equals + equivalent(wholeLabel, mixed(count),
+      whole + 'つのまとまり' + (remainder ? 'と' + remainder + '両' : '')) : '');
   couple.disabled = loose < groupSize;
   uncouple.disabled = joined === 0;
   if (focused === couple && couple.disabled) uncouple.focus();
@@ -218,7 +245,7 @@ function drawYard() {
 }
 
 countSelect.addEventListener('change', () => {
-  joined = splitCars(Number(countSelect.value)).whole;
+  joined = 0;
   drawYard();
 });
 couple.addEventListener('click', () => {
