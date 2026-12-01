@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="8両で1編成。電車を組んだりばらしたりして、帯分数と仮分数を学ぶ教材。">
+<title>電車の編成で学ぶ帯分数 | Nemoto Works LAB</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #143637;
+  --muted: #455f60;
+  --line: #cddbd5;
+  --paper: #fffef8;
+  --green: #17644f;
+  --mint: #e5f3eb;
+  --gold: #f6bd61;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5ee; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: #115a47; text-underline-offset: .2em; }
+header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.wrap { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+header .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
+header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+nav ul { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 5.6vw, 3.3rem); line-height: 1.2; }
+h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.3; }
+.hero { padding: clamp(1.75rem, 5vw, 3rem) 0 1.25rem; }
+.hero p { margin-top: .65rem; color: var(--muted); }
+section { margin-bottom: 1rem; padding: clamp(.8rem, 3vw, 1.6rem); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+section > p { margin-top: .45rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .75rem; }
+button, select { min-height: 44px; padding: .35rem .7rem; border: 1px solid #78958a; border-radius: .55rem; font: inherit; font-weight: 700; color: var(--ink); background: white; }
+button { cursor: pointer; }
+button:disabled { cursor: default; color: #526966; background: #ebefec; }
+button.primary { color: white; background: var(--green); border-color: var(--green); }
+button.primary:disabled { color: #526966; background: #ebefec; border-color: #9ab0a8; }
+:focus-visible { outline: 3px solid #956308; outline-offset: 3px; }
+.yard { display: grid; gap: .4rem; margin-block: .7rem; }
+.track { background: var(--mint); padding: .35rem .45rem .55rem; border-radius: .55rem; }
+.track.loose { background: #f9ecd5; }
+.track h3 { font-size: .9rem; }
+.cars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; max-width: 35rem; }
+.slot { min-width: 0; text-align: center; }
+.slot svg { display: block; width: 100%; }
+.slot span { display: block; line-height: 1.2; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.empty { align-self: stretch; border: 1px dashed #a09376; border-radius: .3rem; min-height: 1.1rem; }
+.formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; margin-block: .75rem; }
+.equivalent { display: grid; justify-items: center; align-content: center; gap: .18rem; min-width: 6.2rem; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .55rem; }
+.equivalent small { color: var(--muted); }
+.equals { align-self: center; font-weight: 700; }
+.math { display: inline-flex; align-items: center; gap: .2em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.formula .math { font-size: 1.25rem; }
+.frac { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1.1; min-width: 1.05em; }
+.frac > span { padding: .08em .12em; }
+.frac > span:first-child { border-bottom: .09em solid currentColor; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; max-width: 36rem; margin-top: .7rem; }
+.halves .cars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+fieldset { margin: .65rem 0; border: 1px solid var(--line); border-radius: .55rem; padding: .3rem .55rem .5rem; min-width: 0; }
+legend { font-weight: 700; padding-inline: .25rem; }
+.choice { display: flex; align-items: center; min-height: 44px; gap: .5rem; padding: .2rem .25rem; cursor: pointer; }
+.choice input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
+.choice:has(input:checked) { background: var(--mint); border-radius: .35rem; }
+.feedback { border-inline-start: .28rem solid var(--green); padding: .6rem; background: var(--mint); border-radius: .35rem; }
+.feedback ul { margin-block: .35rem; padding-inline-start: 1.4rem; }
+footer { color: var(--muted); padding-bottom: 1rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">← Nemoto Works LAB</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>電車の編成で学ぶ帯分数</h1>
+    <p>8両で1編成。架空の電車を数えて、編成と残りの両数を分数で表そう。</p>
+    <nav aria-label="教材の目次"><ul>
+      <li><a href="#yard">組む・ばらす</a></li><li><a href="#half">半編成と約分</a></li><li><a href="#quiz">診断クイズ</a></li>
+    </ul></nav>
+  </div>
+  <noscript><p>車両の操作とクイズには JavaScript を有効にしてください。</p></noscript>
+  <section id="yard" aria-labelledby="yard-title">
+    <h2 id="yard-title">組む・ばらす</h2>
+    <div class="controls">
+      <label for="car-count">ぜんぶで</label>
+      <select id="car-count"><option value="4">4両</option><option value="7">7両</option><option value="8">8両</option><option value="9">9両</option><option value="13" selected>13両</option><option value="15">15両</option><option value="16">16両</option><option value="17">17両</option><option value="24">24両</option></select>
+      <button type="button" id="couple" class="primary">8両を組む</button>
+      <button type="button" id="uncouple">1編成をばらす</button>
+    </div>
+    <p id="yard-status" role="status"></p>
+    <div id="yard-diagram" class="yard"></div>
+    <p id="yard-division"></p>
+    <p>編成を単位にした表し方</p>
+    <div id="yard-notation" class="formula"></div>
+    <p>下の数は、1編成の8両。上の数は、仮分数ならぜんぶの両数、帯分数の分数部分なら残りの両数です。</p>
+  </section>
+  <section id="half" aria-labelledby="half-title">
+    <h2 id="half-title">4両は半編成</h2>
+    <div id="half-diagram" class="halves"></div>
+    <div id="half-notation" class="formula"></div>
+    <p>8両を4両ずつの2組に分けると、4両はそのうちの1組。上と下を同じ4で割っても、大きさは変わりません。</p>
+  </section>
+  <section id="quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">診断クイズ</h2>
+    <p id="progress"></p>
+    <form id="quiz-form">
+      <p id="question" tabindex="-1"></p>
+      <div id="quiz-options"></div>
+      <div class="controls"><button id="check" class="primary" type="submit">答えと理由を確認</button></div>
+    </form>
+    <div id="result" class="feedback" hidden>
+      <h3 id="verdict" tabindex="-1"></h3>
+      <div id="explanation"></div>
+    </div>
+    <div class="controls" id="quiz-navigation" hidden><button type="button" id="next">次の問題へ</button></div>
+  </section>
+  <section aria-labelledby="sources-title">
+    <h2 id="sources-title">参考動画</h2>
+    <p><a href="https://eljh-class.sasakireijiyagi.com/">授業動画は，ここにある（動画索引）</a></p>
+    <ul>
+      <li><a href="https://www.eboard.jp/content/261/v/2/">帯分数の意味（eboard）</a></li>
+      <li><a href="https://www.eboard.jp/content/261/v/3/">仮分数を帯分数にする（eboard）</a></li>
+      <li><a href="https://www.eboard.jp/content/261/v/4/">帯分数を仮分数にする（eboard）</a></li>
+      <li><a href="https://www.eboard.jp/content/269/v/2/">約分①（eboard）</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Nemoto Works LAB</footer>
+
+<script>
+'use strict';
+
+const groupSize = 8;
+const byId = id => document.getElementById(id);
+
+function fraction(numerator, denominator, whole = 0) {
+  const speech = (whole ? whole + 'と' : '') + denominator + '分の' + numerator;
+  return '<span class="math" role="math" aria-label="' + speech + '">' +
+    '<span aria-hidden="true">' + (whole || '') + '</span>' +
+    '<span class="frac" aria-hidden="true"><span>' + numerator + '</span><span>' +
+    denominator + '</span></span></span>';
+}
+
+function splitCars(count) {
+  return { whole: Math.floor(count / groupSize), remainder: count % groupSize };
+}
+
+function mixed(count) {
+  const { whole, remainder } = splitCars(count);
+  return remainder ? fraction(remainder, groupSize, whole) : '<span class="math">' + whole + '</span>';
+}
+
+function car(paint, end) {
+  const body = end === 'front' ? 'M5 6H42V24H2V12Z' :
+    end === 'rear' ? 'M2 6H39L42 12V24H2Z' : 'M2 6H42V24H2Z';
+  return '<svg viewBox="0 0 44 32" aria-hidden="true">' +
+    '<path d="M0 23H44" stroke="#314c4c" stroke-width="2"/>' +
+    '<circle cx="10" cy="25" r="4" fill="#314c4c"/><circle cx="34" cy="25" r="4" fill="#314c4c"/>' +
+    '<path d="' + body + '" fill="' + paint + '" stroke="#314c4c" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M7 10h8v6H7z M18 10h8v6h-8z M29 10h8v6h-8z" fill="#f5fcf5"/>' +
+    '<path d="M4 20H40" stroke="#314c4c" stroke-width="1"/>' +
+    '<path d="M0 31H44" stroke="#758981" stroke-width="1.4"/></svg>';
+}
+
+function track(label, count, { loose = false, slots = groupSize, offset = 0 } = {}) {
+  const paint = loose ? '#f6bd61' : '#53ad8d';
+  const cars = Array.from({ length: slots }, (_, index) => {
+    if (index >= count) return '<div class="empty"></div>';
+    const end = index === 0 ? 'front' : index === count - 1 ? 'rear' : '';
+    return '<div class="slot">' + car(paint, end) + '<span>' + (offset + index + 1) + '</span></div>';
+  }).join('');
+  return '<div class="track' + (loose ? ' loose' : '') + '"><h3>' + label +
+    '</h3><div class="cars" aria-hidden="true">' + cars + '</div></div>';
+}
+
+function diagram(count, whole = splitCars(count).whole) {
+  const loose = count - whole * groupSize;
+  let rows = '';
+  for (let index = 0; index < whole; index++) {
+    rows += track((index + 1) + '編成目（8両）', groupSize, { offset: index * groupSize });
+  }
+  for (let index = 0; index < loose; index += groupSize) {
+    const rowCount = Math.min(loose - index, groupSize);
+    rows += track('ばらの車両（' + rowCount + '両）', rowCount, {
+      loose: true, offset: whole * groupSize + index,
+    });
+  }
+  return rows;
+}
+
+function equivalent(label, value) {
+  return '<div class="equivalent"><small>' + label + '</small>' + value + '</div>';
+}
+
+const equals = '<span class="equals">＝</span>';
+const countSelect = byId('car-count');
+const couple = byId('couple');
+const uncouple = byId('uncouple');
+let joined = splitCars(Number(countSelect.value)).whole;
+
+function drawYard() {
+  const count = Number(countSelect.value);
+  const { whole, remainder } = splitCars(count);
+  const loose = count - joined * groupSize;
+  const focused = document.activeElement;
+  byId('yard-status').textContent = 'ぜんぶで' + count + '両。組んだ編成が' + joined + 'つ、ばらが' + loose + '両。';
+  byId('yard-diagram').innerHTML = diagram(count, joined);
+  byId('yard-division').textContent = count + '両 ＝ ' + whole + '編成と' + remainder + '両';
+  const wholeLabel = remainder === 0 ? '整数' : whole === 0 ? '真分数' : '帯分数';
+  byId('yard-notation').innerHTML =
+    equivalent(count < groupSize ? '真分数' : '仮分数', fraction(count, groupSize)) +
+    (count >= groupSize ? equals + equivalent(wholeLabel, mixed(count)) : '');
+  couple.disabled = loose < groupSize;
+  uncouple.disabled = joined === 0;
+  if (focused === couple && couple.disabled) uncouple.focus();
+  if (focused === uncouple && uncouple.disabled) couple.focus();
+}
+
+countSelect.addEventListener('change', () => {
+  joined = splitCars(Number(countSelect.value)).whole;
+  drawYard();
+});
+couple.addEventListener('click', () => {
+  joined++;
+  drawYard();
+});
+uncouple.addEventListener('click', () => {
+  joined--;
+  drawYard();
+});
+drawYard();
+
+byId('half-diagram').innerHTML = track('色のついた4両', 4, { slots: 4 }) +
+  track('残りの場所（4両分）', 0, { slots: 4 });
+byId('half-notation').innerHTML = equivalent('8両のうち4両', fraction(4, 8)) +
+  equals + equivalent('2組のうち1組', fraction(1, 2));
+
+const questions = [
+  {
+    prompt: fraction(13, 8) + '編成を帯分数で表すと？',
+    answers: [mixed(13), fraction(3, 8, 1), fraction(5, 8, 2)],
+    answer: 0,
+    reasons: ['13両から8両を1編成にすると、5両残る。', '13の十の位が編成の数になる。', '13両から8両を2編成つくれる。'],
+    reason: 0,
+    counts: [13],
+    explanation: '13両 ＝ 8両 ＋ 5両。8両の1編成と残り5両で、' + mixed(13) + '編成です。',
+  },
+  {
+    prompt: mixed(13) + '編成を仮分数で表すと？',
+    answers: [fraction(6, 8), fraction(13, 8), fraction(5, 8)],
+    answer: 1,
+    reasons: ['1と5を足すと6だから。', '分数の部分だけを数えればよいから。', '1編成の8両と、残りの5両を合わせるから。'],
+    reason: 2,
+    counts: [13],
+    explanation: '1編成をばらすと8両。残りの5両と合わせて13両になるので、' + fraction(13, 8) + '編成です。',
+  },
+  {
+    prompt: '13両から作れるだけ編成を組むと、何両残る？',
+    answers: ['8両', '13両', '5両'],
+    answer: 2,
+    reasons: ['編成に使った8両が残るから。', '13両から1編成分の8両を引くから。', '組んだ車両も残りに入れるから。'],
+    reason: 1,
+    counts: [13],
+    explanation: '13 − 8 ＝ 5。図の「ばらの車両」が残りです。',
+  },
+  {
+    prompt: mixed(13) + '編成と2編成では、どちらが大きい？',
+    answers: [mixed(13) + '編成', '2編成', '同じ'],
+    answer: 1,
+    reasons: ['2編成は16両で、13両より多いから。', '分数部分の5が2より大きいから。', 'どちらも2段に並ぶから。'],
+    reason: 0,
+    counts: [13, 16],
+    explanation: '13両の2段目は5両。16両の2段目は8両なので、2編成のほうが3両多くなります。',
+  },
+  {
+    prompt: '8両ちょうどは何編成？',
+    answers: ['0編成', '2編成', '1編成'],
+    answer: 2,
+    reasons: ['8両ずつに分けると、8両のまとまりが1つできるから。', 'ばらの車両がないと編成もないから。', '8両を半分にすると2組になるから。'],
+    reason: 0,
+    counts: [8],
+    explanation: '8両で1編成。' + fraction(8, 8) + '編成は1編成で、残りは0両です。',
+  },
+  {
+    prompt: '15両に1両を足すと、何編成できる？',
+    answers: ['2編成', '1編成', '3編成'],
+    answer: 0,
+    reasons: ['1両増えても残りは7両のままだから。', '1両増えるたびに編成が2つ増えるから。', '残りの7両に1両が加わって、もう1編成できるから。'],
+    reason: 2,
+    counts: [15, 16],
+    explanation: '15両では1編成と7両。1両を足した16両では、8両のまとまりが2つになります。',
+  },
+  {
+    prompt: '24両を組むと、何編成と何両になる？',
+    answers: ['2編成と8両', '3編成と0両', '3編成と8両'],
+    answer: 1,
+    reasons: ['24から8を1回だけ引けばよいから。', '8両のまとまりが3つでき、ばらの車両がないから。', '編成を組んだあと、いつも8両残るから。'],
+    reason: 1,
+    counts: [24],
+    explanation: '24 ＝ 8 × 3。' + fraction(24, 8) + '編成は3編成で、残りは0両です。',
+  },
+  {
+    prompt: fraction(4, 8) + '編成を約分すると？',
+    answers: [fraction(1, 8) + '編成', fraction(1, 4) + '編成', fraction(1, 2) + '編成'],
+    answer: 2,
+    reasons: ['上の数だけを4で割るから。', '4両ずつに分けた2組のうちの1組だから。', '下の数から上の数を引くから。'],
+    reason: 1,
+    counts: [4],
+    explanation: '8両分の場所のうち4両が半分を占めています。上も下も4で割ると、' +
+      fraction(4, 8) + ' ＝ ' + fraction(1, 2) + 'です。',
+  },
+];
+
+const quizForm = byId('quiz-form');
+const result = byId('result');
+const navigation = byId('quiz-navigation');
+let questionIndex = 0;
+let correctCount = 0;
+
+function choices(title, name, options) {
+  return '<fieldset><legend>' + title + '</legend>' + options.map((option, index) =>
+    '<label class="choice"><input required type="radio" name="' + name + '" value="' + index +
+    '"><span>' + option + '</span></label>').join('') + '</fieldset>';
+}
+
+function showQuestion() {
+  const question = questions[questionIndex];
+  byId('progress').textContent = '全' + questions.length + '問のうち ' + (questionIndex + 1) + '問目';
+  byId('question').innerHTML = question.prompt;
+  byId('quiz-options').innerHTML =
+    choices('答えを選ぶ', 'answer', question.answers) + choices('理由を選ぶ', 'reason', question.reasons);
+  byId('check').disabled = false;
+  result.hidden = true;
+  navigation.hidden = true;
+  quizForm.hidden = false;
+}
+
+quizForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (byId('check').disabled) return;
+  const question = questions[questionIndex];
+  const selected = new FormData(quizForm);
+  const answerCorrect = Number(selected.get('answer')) === question.answer;
+  const reasonCorrect = Number(selected.get('reason')) === question.reason;
+  if (answerCorrect && reasonCorrect) correctCount++;
+  byId('verdict').textContent = answerCorrect && reasonCorrect ?
+    '答えも理由も正解！' : '編成の図で確かめよう';
+  byId('explanation').innerHTML =
+    '<ul><li>答え' + (answerCorrect ? 'は正解。' : 'を見直そう。正しい答えは「' +
+      question.answers[question.answer] + '」です。') +
+    '</li><li>理由' + (reasonCorrect ? 'は正解。' : 'を見直そう。' + question.reasons[question.reason]) +
+    '</li></ul>' + question.counts.map(count => '<p><strong>' + count +
+      '両</strong></p><div class="yard">' + diagram(count) + '</div>').join('') +
+    '<p>' + question.explanation + '</p>';
+  byId('check').disabled = true;
+  quizForm.querySelectorAll('fieldset').forEach(fieldset => { fieldset.disabled = true; });
+  byId('next').textContent = questionIndex === questions.length - 1 ? '結果を見る' : '次の問題へ';
+  result.hidden = false;
+  navigation.hidden = false;
+  byId('verdict').focus();
+});
+
+byId('next').addEventListener('click', () => {
+  if (questionIndex === questions.length) {
+    questionIndex = 0;
+    correctCount = 0;
+    showQuestion();
+    byId('question').focus();
+    return;
+  }
+  questionIndex++;
+  if (questionIndex < questions.length) {
+    showQuestion();
+    byId('question').focus();
+    return;
+  }
+  quizForm.hidden = true;
+  byId('progress').textContent = '全問終了';
+  byId('verdict').textContent = '答えも理由も正解した問題は ' + questions.length + '問中 ' + correctCount + '問';
+  byId('explanation').replaceChildren();
+  byId('next').textContent = 'もう一度とく';
+  byId('verdict').focus();
+});
+
+showQuestion();
+</script>
+</body>
+</html>
