@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070605">
+  <meta name="description" content="大きなデジタル時計と、アナログ時計・円形タイマーの同時表示。横置きで使えるスタンバイ時計。">
+  <title>スタンバイ時計 — Nemoto Works LAB</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="toolbar">
+      <a class="lab-link" href="../" aria-label="LABへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>時計</span></a>
+      <div class="tools"><button id="wake" class="icon-button" aria-label="画面を点灯したままにする" aria-pressed="false" title="画面維持">☀</button><button id="fullscreen" class="icon-button" aria-label="全画面表示" title="全画面表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+    </header>
+    <section class="solo" id="solo" aria-label="現在時刻">
+      <p class="date" id="solo-date"></p>
+      <time class="big-time" id="solo-time"></time>
+    </section>
+    <section class="split" id="split" aria-label="時計とタイマー" hidden>
+      <div class="instrument clock-instrument">
+        <h1>時計</h1>
+        <div class="clock-face">
+          <svg id="analog" viewBox="0 0 400 400" role="img" aria-label="現在時刻">
+            <circle class="clock-rim" cx="200" cy="200" r="188"/>
+            <g id="ticks"></g>
+            <g class="numerals"><text x="200" y="58">12</text><text x="350" y="212">3</text><text x="200" y="362">6</text><text x="50" y="212">9</text></g>
+            <line id="hour-hand" class="hand hour" x1="200" y1="200" x2="200" y2="103"/>
+            <line id="minute-hand" class="hand minute" x1="200" y1="200" x2="200" y2="56"/>
+            <rect class="digital-backdrop" x="123" y="245" width="154" height="48" rx="12"/>
+            <text class="inset-time" id="inset-time" x="200" y="285"></text>
+            <circle class="pivot" cx="200" cy="200" r="9"/>
+          </svg>
+        </div>
+        <p class="date" id="split-date"></p>
+      </div>
+      <div class="instrument timer-instrument">
+        <h2>タイマー</h2>
+        <div class="timer-face">
+          <svg class="timer-ring" viewBox="0 0 400 400" aria-hidden="true"><circle class="track" cx="200" cy="200" r="184"/><circle class="progress" id="ring" cx="200" cy="200" r="184" pathLength="1"/></svg>
+          <div class="timer-content"><p class="timer-caption" id="timer-caption">残り時間</p><button class="remaining" id="remaining" aria-label="タイマーの時間を設定">05:00</button><div class="timer-actions"><button class="round-button" id="toggle" aria-label="タイマーを開始">▶</button><button class="round-button" id="reset" aria-label="タイマーをリセット">↺</button></div></div>
+        </div>
+        <button class="settings-link" id="settings">時間を設定</button>
+      </div>
+    </section>
+    <footer><nav class="view-switch" aria-label="表示モード"><button id="clock-view" aria-pressed="true">時計</button><button id="timer-view" aria-pressed="false">タイマー</button></nav><p class="brand">NEMOTO WORKS LAB</p><p id="status" class="status" role="status"></p></footer>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><form id="settings-form"><h2 id="settings-title">タイマーの時間</h2><div class="presets"><button type="button" data-minutes="5">5分</button><button type="button" data-minutes="10">10分</button><button type="button" data-minutes="15">15分</button><button type="button" data-minutes="25">25分</button><button type="button" data-minutes="30">30分</button><button type="button" data-minutes="60">60分</button></div><div class="duration-inputs"><label>分<input id="minutes" type="number" min="0" max="500" step="1" value="5" required inputmode="numeric"></label><label>秒<input id="seconds" type="number" min="0" max="59" step="1" value="0" required inputmode="numeric"></label></div><p class="form-hint">1秒〜500分。設定すると計測をリセットします。</p><p id="form-error" role="alert"></p><div class="dialog-actions"><button id="cancel" type="button">キャンセル</button><button class="primary" type="submit">設定する</button></div></form></dialog>
+</body>
+</html>
