@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="8両で1編成。電車を組んだりばらしたりして、帯分数と仮分数を学ぶ教材。">
+<meta name="description" content="8両で1編成。電車をつないだり、はなしたりして、帯分数と仮分数を学ぶ教材。">
 <title>電車の編成で学ぶ帯分数 | Nemoto Works LAB</title>
 <style>
 :root {
@@ -73,50 +73,50 @@ footer { color: var(--muted); padding-bottom: 1rem; }
 <header><div class="wrap"><a href="../">← Nemoto Works LAB</a></div></header>
 <main class="wrap">
   <div class="hero">
-    <h1>電車の編成で学ぶ帯分数</h1>
-    <p>8両で1編成。架空の電車を数えて、編成と残りの両数を分数で表そう。</p>
+    <h1>電車で <ruby>帯分数<rt>たいぶんすう</rt></ruby>をまなぼう</h1>
+    <p>このページでは、電車を8<ruby>両<rt>りょう</rt></ruby>つなぐと、1つのまとまりになるよ。このまとまりを1<ruby>編成<rt>へんせい</rt></ruby>とよぶよ。</p>
     <nav aria-label="教材の目次"><ul>
-      <li><a href="#yard">組む・ばらす</a></li><li><a href="#half">半編成と約分</a></li><li><a href="#quiz">診断クイズ</a></li>
+      <li><a href="#yard">つなぐ・はなす</a></li><li><a href="#half">4両は半分</a></li><li><a href="#quiz">電車クイズ</a></li>
     </ul></nav>
   </div>
   <noscript><p>車両の操作とクイズには JavaScript を有効にしてください。</p></noscript>
   <section id="yard" aria-labelledby="yard-title">
-    <h2 id="yard-title">組む・ばらす</h2>
+    <h2 id="yard-title">つなぐ・はなす</h2>
     <div class="controls">
       <label for="car-count">ぜんぶで</label>
       <select id="car-count"><option value="4">4両</option><option value="7">7両</option><option value="8">8両</option><option value="9">9両</option><option value="13" selected>13両</option><option value="15">15両</option><option value="16">16両</option><option value="17">17両</option><option value="24">24両</option></select>
-      <button type="button" id="couple" class="primary">8両を組む</button>
-      <button type="button" id="uncouple">1編成をばらす</button>
+      <button type="button" id="couple" class="primary">8両をつなぐ</button>
+      <button type="button" id="uncouple">つないだ8両をはなす</button>
     </div>
     <p id="yard-status" role="status"></p>
     <div id="yard-diagram" class="yard"></div>
     <p id="yard-division"></p>
-    <p>編成を単位にした表し方</p>
+    <p>8両のまとまりを「1」として、分数で書こう。</p>
     <div id="yard-notation" class="formula"></div>
-    <p>下の数は、1編成の8両。上の数は、仮分数ならぜんぶの両数、帯分数の分数部分なら残りの両数です。</p>
+    <p>下の数は、1つのまとまりの8両。左はぜんぶの電車を数えた書き方だよ。右に分数があるときは、まとまりの数と、あまった電車の数を分けて書いているよ。</p>
   </section>
   <section id="half" aria-labelledby="half-title">
-    <h2 id="half-title">4両は半編成</h2>
+    <h2 id="half-title">4両は半分</h2>
     <div id="half-diagram" class="halves"></div>
     <div id="half-notation" class="formula"></div>
-    <p>8両を4両ずつの2組に分けると、4両はそのうちの1組。上と下を同じ4で割っても、大きさは変わりません。</p>
+    <p>8両を4両ずつに分けると、2つに分かれるね。4両はそのうちの1つだから、半分だよ。分数の上と下を同じ4でわると、同じ大きさのまま、数を小さくできるよ。これを<ruby>約分<rt>やくぶん</rt></ruby>というよ。</p>
   </section>
   <section id="quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">診断クイズ</h2>
+    <h2 id="quiz-title">電車クイズ</h2>
     <p id="progress"></p>
     <form id="quiz-form">
       <p id="question" tabindex="-1"></p>
       <div id="quiz-options"></div>
-      <div class="controls"><button id="check" class="primary" type="submit">答えと理由を確認</button></div>
+      <div class="controls"><button id="check" class="primary" type="submit">こたえあわせ</button></div>
     </form>
     <div id="result" class="feedback" hidden>
       <h3 id="verdict" tabindex="-1"></h3>
       <div id="explanation"></div>
     </div>
-    <div class="controls" id="quiz-navigation" hidden><button type="button" id="next">次の問題へ</button></div>
+    <div class="controls" id="quiz-navigation" hidden><button type="button" id="next">つぎのクイズへ</button></div>
   </section>
   <section aria-labelledby="sources-title">
-    <h2 id="sources-title">参考動画</h2>
+    <h2 id="sources-title">もっと知りたい人へ</h2>
     <p><a href="https://eljh-class.sasakireijiyagi.com/">授業動画は，ここにある（動画索引）</a></p>
     <ul>
       <li><a href="https://www.eboard.jp/content/261/v/2/">帯分数の意味（eboard）</a></li>
@@ -182,7 +182,7 @@ function diagram(count, whole = splitCars(count).whole) {
   }
   for (let index = 0; index < loose; index += groupSize) {
     const rowCount = Math.min(loose - index, groupSize);
-    rows += track('ばらの車両（' + rowCount + '両）', rowCount, {
+    rows += track('つないでいない電車（' + rowCount + '両）', rowCount, {
       loose: true, offset: whole * groupSize + index,
     });
   }
@@ -204,12 +204,12 @@ function drawYard() {
   const { whole, remainder } = splitCars(count);
   const loose = count - joined * groupSize;
   const focused = document.activeElement;
-  byId('yard-status').textContent = 'ぜんぶで' + count + '両。組んだ編成が' + joined + 'つ、ばらが' + loose + '両。';
+  byId('yard-status').textContent = 'ぜんぶで' + count + '両。つないだまとまりが' + joined + 'つ。つないでいない電車は' + loose + '両。';
   byId('yard-diagram').innerHTML = diagram(count, joined);
   byId('yard-division').textContent = count + '両 ＝ ' + whole + '編成と' + remainder + '両';
-  const wholeLabel = remainder === 0 ? '整数' : whole === 0 ? '真分数' : '帯分数';
+  const wholeLabel = remainder === 0 ? 'まとまりだけ' : whole === 0 ? '<ruby>真分数<rt>しんぶんすう</rt></ruby>' : '<ruby>帯分数<rt>たいぶんすう</rt></ruby>';
   byId('yard-notation').innerHTML =
-    equivalent(count < groupSize ? '真分数' : '仮分数', fraction(count, groupSize)) +
+    equivalent(count < groupSize ? '<ruby>真分数<rt>しんぶんすう</rt></ruby>' : '<ruby>仮分数<rt>かぶんすう</rt></ruby>', fraction(count, groupSize)) +
     (count >= groupSize ? equals + equivalent(wholeLabel, mixed(count)) : '');
   couple.disabled = loose < groupSize;
   uncouple.disabled = joined === 0;
@@ -238,76 +238,76 @@ byId('half-notation').innerHTML = equivalent('8両のうち4両', fraction(4, 8)
 
 const questions = [
   {
-    prompt: fraction(13, 8) + '編成を帯分数で表すと？',
+    prompt: fraction(13, 8) + '編成を、まとまりの数とあまりに分けて書くと？（<ruby>帯分数<rt>たいぶんすう</rt></ruby>）',
     answers: [mixed(13), fraction(3, 8, 1), fraction(5, 8, 2)],
     answer: 0,
-    reasons: ['13両から8両を1編成にすると、5両残る。', '13の十の位が編成の数になる。', '13両から8両を2編成つくれる。'],
+    reasons: ['8両をつなぐと、あと5両あるから。', '13の左の数字が、まとまりの数だから。', '13両で8両のまとまりが2つできるから。'],
     reason: 0,
     counts: [13],
     explanation: '13両 ＝ 8両 ＋ 5両。8両の1編成と残り5両で、' + mixed(13) + '編成です。',
   },
   {
-    prompt: mixed(13) + '編成を仮分数で表すと？',
+    prompt: mixed(13) + '編成を、ぜんぶの電車を数えて分数で書くと？（<ruby>仮分数<rt>かぶんすう</rt></ruby>）',
     answers: [fraction(6, 8), fraction(13, 8), fraction(5, 8)],
     answer: 1,
-    reasons: ['1と5を足すと6だから。', '分数の部分だけを数えればよいから。', '1編成の8両と、残りの5両を合わせるから。'],
+    reasons: ['1と5を足すと6だから。', 'あまった5両だけを数えればいいから。', 'つないだ8両と、あまった5両を足すから。'],
     reason: 2,
     counts: [13],
-    explanation: '1編成をばらすと8両。残りの5両と合わせて13両になるので、' + fraction(13, 8) + '編成です。',
+    explanation: 'つないだ電車をはなすと8両。残りの5両と合わせて13両。分数で書くと、' + fraction(13, 8) + '編成です。',
   },
   {
-    prompt: '13両から作れるだけ編成を組むと、何両残る？',
+    prompt: '13両あるよ。8両ずつつなぐと、何両あまるかな？',
     answers: ['8両', '13両', '5両'],
     answer: 2,
-    reasons: ['編成に使った8両が残るから。', '13両から1編成分の8両を引くから。', '組んだ車両も残りに入れるから。'],
+    reasons: ['つないだ8両があまりになるから。', 'ぜんぶの13両から、つないだ8両をひくから。', 'つないだ電車も、あまりに入れるから。'],
     reason: 1,
     counts: [13],
-    explanation: '13 − 8 ＝ 5。図の「ばらの車両」が残りです。',
+    explanation: '13 − 8 ＝ 5。図の「つないでいない電車」があまりだよ。',
   },
   {
-    prompt: mixed(13) + '編成と2編成では、どちらが大きい？',
+    prompt: mixed(13) + '編成と2編成では、どちらの電車が多いかな？',
     answers: [mixed(13) + '編成', '2編成', '同じ'],
     answer: 1,
-    reasons: ['2編成は16両で、13両より多いから。', '分数部分の5が2より大きいから。', 'どちらも2段に並ぶから。'],
+    reasons: ['2編成は16両で、13両より多いから。', 'あまりの数の5が、2より大きいから。', 'どちらも2行に並ぶから。'],
     reason: 0,
     counts: [13, 16],
-    explanation: '13両の2段目は5両。16両の2段目は8両なので、2編成のほうが3両多くなります。',
+    explanation: '13両の下の行は5両。16両の下の行は8両なので、2編成のほうが3両多くなります。',
   },
   {
-    prompt: '8両ちょうどは何編成？',
+    prompt: '8両ちょうどなら、まとまりはいくつ？',
     answers: ['0編成', '2編成', '1編成'],
     answer: 2,
-    reasons: ['8両ずつに分けると、8両のまとまりが1つできるから。', 'ばらの車両がないと編成もないから。', '8両を半分にすると2組になるから。'],
+    reasons: ['8両ずつに分けると、8両のまとまりが1つできるから。', 'あまった電車がないと、まとまりもないから。', '8両を半分にすると2組になるから。'],
     reason: 0,
     counts: [8],
     explanation: '8両で1編成。' + fraction(8, 8) + '編成は1編成で、残りは0両です。',
   },
   {
-    prompt: '15両に1両を足すと、何編成できる？',
+    prompt: '15両に1両を足すと、まとまりはいくつできるかな？',
     answers: ['2編成', '1編成', '3編成'],
     answer: 0,
-    reasons: ['1両増えても残りは7両のままだから。', '1両増えるたびに編成が2つ増えるから。', '残りの7両に1両が加わって、もう1編成できるから。'],
+    reasons: ['1両ふえても残りは7両のままだから。', '1両ふえるたびに編成が2つふえるから。', '残りの7両に1両が足されて、8両のまとまりがもう1つできるから。'],
     reason: 2,
     counts: [15, 16],
     explanation: '15両では1編成と7両。1両を足した16両では、8両のまとまりが2つになります。',
   },
   {
-    prompt: '24両を組むと、何編成と何両になる？',
+    prompt: '24両を8両ずつつなぐと、まとまりはいくつ？ 何両あまる？',
     answers: ['2編成と8両', '3編成と0両', '3編成と8両'],
     answer: 1,
-    reasons: ['24から8を1回だけ引けばよいから。', '8両のまとまりが3つでき、ばらの車両がないから。', '編成を組んだあと、いつも8両残るから。'],
+    reasons: ['24から8を1回だけ引けばよいから。', '8両のまとまりが3つでき、つないでいない電車がないから。', '8両ずつつなぐと、いつも8両あまるから。'],
     reason: 1,
     counts: [24],
     explanation: '24 ＝ 8 × 3。' + fraction(24, 8) + '編成は3編成で、残りは0両です。',
   },
   {
-    prompt: fraction(4, 8) + '編成を約分すると？',
+    prompt: fraction(4, 8) + '編成と同じ大きさの分数はどれ？ 上と下を同じ数でわってみよう。',
     answers: [fraction(1, 8) + '編成', fraction(1, 4) + '編成', fraction(1, 2) + '編成'],
     answer: 2,
-    reasons: ['上の数だけを4で割るから。', '4両ずつに分けた2組のうちの1組だから。', '下の数から上の数を引くから。'],
+    reasons: ['上の数だけを4でわるから。', '4両ずつに分けた2組のうちの1組だから。', '下の数から上の数を引くから。'],
     reason: 1,
     counts: [4],
-    explanation: '8両分の場所のうち4両が半分を占めています。上も下も4で割ると、' +
+    explanation: '8両分の場所に4両あるから、ちょうど半分だね。上も下も4でわると、' +
       fraction(4, 8) + ' ＝ ' + fraction(1, 2) + 'です。',
   },
 ];
@@ -326,10 +326,10 @@ function choices(title, name, options) {
 
 function showQuestion() {
   const question = questions[questionIndex];
-  byId('progress').textContent = '全' + questions.length + '問のうち ' + (questionIndex + 1) + '問目';
+  byId('progress').textContent = (questionIndex + 1) + 'もん目（ぜんぶで' + questions.length + 'もん）';
   byId('question').innerHTML = question.prompt;
   byId('quiz-options').innerHTML =
-    choices('答えを選ぶ', 'answer', question.answers) + choices('理由を選ぶ', 'reason', question.reasons);
+    choices('こたえはどれ？', 'answer', question.answers) + choices('どうしてそう思った？', 'reason', question.reasons);
   byId('check').disabled = false;
   result.hidden = true;
   navigation.hidden = true;
@@ -345,17 +345,17 @@ quizForm.addEventListener('submit', event => {
   const reasonCorrect = Number(selected.get('reason')) === question.reason;
   if (answerCorrect && reasonCorrect) correctCount++;
   byId('verdict').textContent = answerCorrect && reasonCorrect ?
-    '答えも理由も正解！' : '編成の図で確かめよう';
+    'こたえも、わけも、せいかい！' : '電車の絵を見てみよう';
   byId('explanation').innerHTML =
-    '<ul><li>答え' + (answerCorrect ? 'は正解。' : 'を見直そう。正しい答えは「' +
+    '<ul><li>こたえ' + (answerCorrect ? 'はせいかい。' : 'を見てみよう。せいかいは「' +
       question.answers[question.answer] + '」です。') +
-    '</li><li>理由' + (reasonCorrect ? 'は正解。' : 'を見直そう。' + question.reasons[question.reason]) +
+    '</li><li>わけ' + (reasonCorrect ? 'はせいかい。' : 'はこう考えるといいよ。' + question.reasons[question.reason]) +
     '</li></ul>' + question.counts.map(count => '<p><strong>' + count +
       '両</strong></p><div class="yard">' + diagram(count) + '</div>').join('') +
     '<p>' + question.explanation + '</p>';
   byId('check').disabled = true;
   quizForm.querySelectorAll('fieldset').forEach(fieldset => { fieldset.disabled = true; });
-  byId('next').textContent = questionIndex === questions.length - 1 ? '結果を見る' : '次の問題へ';
+  byId('next').textContent = questionIndex === questions.length - 1 ? 'なんもんできたか見る' : 'つぎのクイズへ';
   result.hidden = false;
   navigation.hidden = false;
   byId('verdict').focus();
@@ -376,10 +376,10 @@ byId('next').addEventListener('click', () => {
     return;
   }
   quizForm.hidden = true;
-  byId('progress').textContent = '全問終了';
-  byId('verdict').textContent = '答えも理由も正解した問題は ' + questions.length + '問中 ' + correctCount + '問';
+  byId('progress').textContent = 'クイズはおしまい';
+  byId('verdict').textContent = 'こたえもわけもあっていたのは、' + questions.length + 'もんのうち ' + correctCount + 'もん';
   byId('explanation').replaceChildren();
-  byId('next').textContent = 'もう一度とく';
+  byId('next').textContent = 'もういちどやる';
   byId('verdict').focus();
 });
 
